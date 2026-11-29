@@ -1,0 +1,10 @@
+# Optional generator and external-LLM dependencies.
+# Install together with requirements.txt only when running model inference.
+# Optional model-side packages. Install only what the selected runtime needs.
+accelerate
+llamafactory==0.9.5
+peft
+torch
+transformers
+# vLLM requires a supported Linux accelerator environment.
+vllm

@@ -1,0 +1,44 @@
+# One-stage SpecRAG adapter training: Qwen3-32B -> evidence-conditioned LoRA.
+# train_specrag.py overrides the model, dataset registry, and output paths.
+model_name_or_path: Qwen/Qwen3-32B
+stage: sft
+do_train: true
+finetuning_type: lora
+template: qwen3
+
+# Evidence-conditioned ShareGPT supervision
+dataset_dir: data
+dataset: specrag_evidence_conditioned_sft
+cutoff_len: 2816
+max_samples: 700000
+preprocessing_num_workers: 48
+dataloader_num_workers: 16
+
+# Optimization
+learning_rate: 5.0e-5
+num_train_epochs: 1.0
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 16
+lr_scheduler_type: cosine
+max_grad_norm: 1.0
+optim: adamw_torch
+
+# LoRA
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.0
+lora_target: all
+
+# Runtime and outputs
+output_dir: saves/specrag_qwen3_32b_lora
+logging_steps: 10
+save_strategy: epoch
+plot_loss: true
+bf16: true
+flash_attn: auto
+gradient_checkpointing: true
+packing: false
+report_to: none
+trust_remote_code: true
+ddp_timeout: 180000000
+include_num_input_tokens_seen: true

@@ -1,0 +1,9 @@
+pandas
+pyarrow
+pyyaml
+numpy
+scipy
+rdkit
+pytest
+scikit-learn
+tqdm

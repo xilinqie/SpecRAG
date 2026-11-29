@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "specrag"
+version = "0.1.0"
+description = "Hierarchical retrieval-augmented molecular structure elucidation from multi-modal spectra"
+requires-python = ">=3.10"
+readme = "README.md"
+license = "MIT"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "pyyaml",
+    "rdkit",
+    "scikit-learn",
+    "scipy",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+models = [
+    "accelerate",
+    "llamafactory==0.9.5",
+    "peft",
+    "torch",
+    "transformers",
+    "vllm",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["code/tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+pythonpath = ["code/src"]
+
+[tool.setuptools.packages.find]
+where = ["code/src"]
