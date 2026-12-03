@@ -61,7 +61,7 @@ All paths below are relative to the repository root. The CPU example in [Usage](
 | --- | --- | --- |
 | MSD spectra and structures | `data/msd/` | Download the 18.6 GB archive. [Zenodo record](https://zenodo.org/records/14770232) |
 | MSD generator inputs | `data/msd/train_prompts.jsonl`, `data/msd/test_prompts.jsonl` | Supply the paper’s train/test splits in SpectraLLM prompt format. Each line needs a spectral `prompt` and a `response` containing `##SMILES: <smiles>`. Use training molecules for the reference pool. [Upstream preprocessing notebook](https://github.com/OPilgrim/SpectraLLM/blob/main/script/msd_preprocess.ipynb) |
-| SDBS experimental spectra | `data/sdbs/src-test.txt`, `data/sdbs/tgt-test.txt` | Supply aligned tokenized spectra and SMILES for the paper’s evaluation split. See the access notes below. [SDBS](https://sdbs.db.aist.go.jp/) |
+| SDBS experimental spectra | `data/sdbs/src-test.txt`, `data/sdbs/tgt-test.txt` | Supply aligned tokenized spectra and SMILES for the paper’s evaluation split. See the access notes below. [SDBS](https://sdbs.db.aist.go.jp/) · [Google Drive](https://drive.google.com/drive/folders/1NlUpep7qX6tpuEkTtM78r4bxohW_-Oxs?usp=sharing) |
 | Qwen3-32B base model | `models/Qwen3-32B/` | Download the base weights and tokenizer. [Official model card](https://huggingface.co/Qwen/Qwen3-32B) |
 | SpecRAG LoRA adapter | `adapters/specrag-qwen3-32b/` | Train the adapter in step 2 using the [released configuration](code/configs/specrag_qwen3_32b_lora_sft.yaml). |
 
